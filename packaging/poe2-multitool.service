@@ -1,0 +1,15 @@
+[Unit]
+Description=OpenExile game-session companion (attaches OpenExile to Path of Exile 2)
+Documentation=file://@INSTALL_DIR@/README.md
+PartOf=graphical-session.target
+After=graphical-session.target
+
+[Service]
+Type=simple
+ExecStart="@PYTHON@" "@INSTALL_DIR@/game-session.py"
+Restart=on-failure
+RestartSec=3
+# The app itself is started on demand by game-session.py (single instance, D-Bus id local.poe2.Multitool).
+
+[Install]
+WantedBy=graphical-session.target

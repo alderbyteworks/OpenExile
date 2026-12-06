@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "area": "lootfilter",
+  "fetched": "2026-11-30",
+  "locale": "en",
+  "patch": "0.4 / 0.5 filter syntax",
+  "files": [
+    {
+      "file": "sample.filter",
+      "source": "original work written for this project (not derived from NeverSink or any other published filter)",
+      "sha256": "9d7dbb33cdb4f207dd9359f574a1761b4becf7321797e415fb84a134707ccd4b",
+      "bytes": 6298,
+      "purpose": "first-run preview in the Loot Filter tool and round-trip test fixture"
+    }
+  ],
+  "redistribution": "CC0 / public domain. NeverSink's PoE2 filter was not bundled: its repository does not grant a redistribution licence we could verify, so an original filter using the same $type/$tier header-tag convention is shipped instead."
+}
