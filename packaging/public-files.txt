@@ -172,3 +172,8 @@ wheel_overlay.py
 packaging/build-linux.py
 packaging/build-flatpak.sh
 packaging/flatpak-wheels.txt
+docs/images/dashboard.png
+docs/images/loot-filter.png
+docs/images/guide-library.png
+docs/images/theme-editor.png
+docs/images/regex-groups.png

@@ -1,11 +1,56 @@
 # OpenExile
 
-A native GTK 4 + Python companion for Path of Exile 2, built for parity with the Windows PoE2 MultiTool
-1.2.0.7: prices, crafting, regex search strings, builds and trees, guides, community services and in-game
-overlays, opened from a dashboard or from a selection wheel over the game. Not affiliated with Grinding
-Gear Games.
+![OpenExile citadel overlooking a mountain valley](artwork/citadel.jpg)
 
-Press **Shift + the backtick key** to choose the active regex group. The numbered regex shortcuts use that group immediately.
+OpenExile is an open-source Linux companion for *Path of Exile 2*.
+
+**Pre-alpha.** We released this first build just before the *Path of Exile 2* 1.0 launch. Many of the features below are still in active development. Expect gaps in coverage and changes to how the tools work as we refine them.
+
+**Game rules and use at your own risk.** We’ve made a good-faith effort to follow Grinding Gear Games’ Terms of Use and third-party tool rules. You’re responsible for how you use OpenExile. We provide it as is, without warranty. To the extent permitted by law, the authors and copyright holders disclaim liability for claims or losses arising from its use, including account restrictions or loss of game progress. [GGG Terms of Use](https://www.pathofexile.com/legal/terms-of-use-and-privacy-policy) · [GGG third-party tool rules](https://www.pathofexile.com/developer/docs) · [OpenExile license](LICENSE)
+
+Our vision is to keep the things you learn about your character, your loot, and the market close at hand while you play. A vendor search you save in Act 1 should still be one shortcut away on your next character. When a promising item drops, you should be able to check its price, compare it with your gear, and get back to the map.
+
+The native GTK 4 dashboard gives you room to plan between sessions. In game, a configurable selection wheel, keyboard shortcuts, and compact overlays put the tools you choose within reach. OpenExile is an independent fan project unaffiliated with Grinding Gear Games.
+
+## Inside OpenExile
+
+![OpenExile dashboard with the tool library and favourites sidebar](docs/images/dashboard.png)
+
+| Switch regex groups | Edit a loot filter |
+| --- | --- |
+| ![Active regex group chooser with Campaign, General, Mercenary Campaign and Ritual Tablets](docs/images/regex-groups.png) | ![Loot filter editor showing socket rules and a preview of a rare item label](docs/images/loot-filter.png) |
+| Press **Shift + backtick** to choose which group your numbered shortcuts use. | Select a rule and preview how its item label will appear before saving. |
+
+| Read a guide | Customize the dashboard |
+| --- | --- |
+| ![Guide library with the beginner’s guide open and a section index on the right](docs/images/guide-library.png) | ![Appearance settings with a live dashboard preview and theme choices](docs/images/theme-editor.png) |
+| Jump to a section of the beginner’s guide or browse guides by mechanic. | Compare themes in the live preview before applying one to your workspace. |
+
+<details>
+<summary><strong>Explore the artwork behind the six tool groups</strong></summary>
+
+| Regex | Economy |
+| --- | --- |
+| ![An open grimoire lit by violet light](artwork/banners/regex.jpg) | ![An underground treasury with coins and a merchant’s balance](artwork/banners/economy.jpg) |
+| **Crafting** | **Progression** |
+| ![A torchlit forge and anvil](artwork/banners/crafting.jpg) | ![A traveller ascending a mountain stairway toward a shrine](artwork/banners/progression.jpg) |
+| **Workspace** | **Community** |
+| ![A scholar’s desk overlooking distant mountains](artwork/banners/workspace.jpg) | ![A market encampment with a notice board](artwork/banners/community.jpg) |
+
+The project’s artwork notes describe how the banners, class portraits, and tool emblems were made. [Artwork notes](artwork/SOURCES.md)
+
+</details>
+
+## What you can do with OpenExile
+
+- **Search vendors and stash tabs.** Build regex searches for campaign gear, vendors, waystones, tablets, and relics. Save them in named groups with ten numbered slots each. Press **Shift + backtick** (the key left of **1**) to pick the active group, then **Shift + 1** through **Shift + 0** to copy a slot. Paste it into the game search box. You can also copy an item's base name for a quick stash search.
+- **Price loot and follow the market.** Check a copied item or currency stack, estimate the value of tracked inventory and stash items, and see when a price was last updated. Explore league trends, market heatmaps, and currency-flipping estimates. Save custom searches or open the official trade site with your item filters filled in.
+- **Craft items and tune loot filters.** Inspect modifier tiers, simulate a craft against a target roll, compare costs, and look up instilling and anointment recipes. Scan Ritual rewards, rune rewards, Well of Souls choices, and revealed modifiers. Preview loot-label changes before installing a filter.
+- **Plan characters and upgrades.** Import Path of Building builds, compare a dropped item with equipped gear, and prepare trade searches for upgrades. Explore classes, ascendancies, passive trees, and the Atlas. Follow campaign and alt-leveling routes, or look up gear progression, farming strategies, gambling, and strongholds in the guide library.
+- **Keep a workspace for each session.** Pin a checklist over the game, sketch on a whiteboard, or time a run with splits from the game log. Beginner and Advanced modes have their own tabs and wheel layouts. Set favourites, remap shortcuts, change themes, and back up your settings and saved work.
+- **Use community tools and optional services.** Create a player card, browse service and guild listings, share crafting sequences and hideout designs, or revisit reveal announcements by timestamp. Shared activity requires a configured community service. The optional AI assistant uses your own OpenRouter key for questions about builds and crafting.
+
+**Preview availability.** The public release omits several game datasets and the inventory-title image used for detection. This limits offline pricing, data-driven builders, tree views, and automatic inventory hints. Screen scans require OCR support. In-game shortcuts and overlays depend on your desktop and game session.
 
 ## Linux release previews
 
