@@ -1,0 +1,22 @@
+[Desktop Entry]
+Type=Application
+Name=OpenExile
+GenericName=Path of Exile 2 companion
+Comment=Prices, crafting, regex searches, builds, guides and in-game overlays for Path of Exile 2
+Exec="@PYTHON@" "@INSTALL_DIR@/multitool.py"
+Icon=local.poe2.Multitool
+Terminal=false
+Categories=Game;Utility;
+Keywords=poe;poe2;path of exile;price;regex;crafting;overlay;
+StartupNotify=true
+StartupWMClass=local.poe2.Multitool
+DBusActivatable=false
+Actions=Wheel;Settings;
+
+[Desktop Action Wheel]
+Name=Open the selection wheel
+Exec=gapplication action local.poe2.Multitool wheel
+
+[Desktop Action Settings]
+Name=Settings
+Exec=gapplication action local.poe2.Multitool open "'Settings'"

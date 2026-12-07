@@ -1,0 +1,3 @@
+The MIT license covers the project's original software. The public preview includes original generated illustrations documented in artwork/SOURCES.md and the CC0 sample filter described in data/lootfilter/manifest.json. Path of Exile and Path of Exile 2 are Grinding Gear Games trademarks. OpenExile is an independent fan project.
+
+The source preview omits game exports, third-party tutorial material, archived references, OCR crops, public character profiles, market snapshots and copied fixtures. Features that depend on those files have limited or unavailable offline data. The optional Path of Building engine is downloaded separately from its upstream repository.
