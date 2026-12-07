@@ -60,6 +60,7 @@ APP_NAME = "poe2-multitool"
 DB_FILENAME = "presets.sqlite3"       # historical name used by multitool.py; it is the shared user database
 SETTINGS_FILENAME = "settings.json"
 SECRETS_FILENAME = "secrets.json"
+_CAPTURE_GRANT = PurePosixPath("capture/portal.json")
 BACKUPS_DIRNAME = "backups"
 
 
@@ -1725,7 +1726,7 @@ def _excluded(rel: PurePosixPath) -> bool:
             return True
         if top == SECRETS_FILENAME or top.startswith(SECRETS_FILENAME + "."):
             return True
-    return _is_temp_name(parts[-1])
+    return rel == _CAPTURE_GRANT or _is_temp_name(parts[-1])
 
 
 _warned_names: set[str] = set()
@@ -1903,7 +1904,8 @@ def _valid_member(entry: Any) -> str:
         if (not rel or foreign or rel.startswith("/") or not _archivable_name(rel)
                 or any(p in ("", ".", "..") for p in parts)):
             raise ValueError(f"unsafe path in archive: {name!r}")
-        if _excluded(PurePosixPath(rel)):
+        # Older archives may contain a capture grant. Validate it, then skip it on restore.
+        if _excluded(PurePosixPath(rel)) and PurePosixPath(rel) != _CAPTURE_GRANT:
             raise ValueError(f"archive tries to write a protected path: {name!r}")
         return name
     raise ValueError(f"unexpected archive entry {name!r} with role {role!r}")
@@ -2048,7 +2050,8 @@ def _remove_db_sidecars(database: Path) -> None:
             database.with_name(database.name + suffix).unlink()
 
 
-def _verify_applied(manifest: BackupManifest, paths: Paths, db: sqlite3.Connection | None) -> None:
+def _verify_applied(manifest: BackupManifest, paths: Paths, db: sqlite3.Connection | None,
+                    expected_files: int) -> None:
     """Final count validation against the live installation. Raises BackupError on any mismatch."""
     counts = manifest.counts
     if manifest.has_settings:
@@ -2064,8 +2067,8 @@ def _verify_applied(manifest: BackupManifest, paths: Paths, db: sqlite3.Connecti
         if actual != counts.get("database_tables"):
             raise BackupError("database row counts after import do not match the backup manifest")
     files = len(_user_files(paths.data))
-    if files != counts.get("user_files"):
-        raise BackupError(f"user file count after import is {files}, expected {counts.get('user_files')}")
+    if files != expected_files:
+        raise BackupError(f"user file count after import is {files}, expected {expected_files}")
 
 
 def import_backup(archive: str | os.PathLike, *, paths: Paths | None = None,
@@ -2135,18 +2138,27 @@ def import_backup(archive: str | os.PathLike, *, paths: Paths | None = None,
             rollback = Path(tempfile.mkdtemp(prefix=f".import-rollback-{_stamp()}-", dir=paths.data))
 
             # --- user files -------------------------------------------------------------------
-            def undo_files() -> None:
-                for rel in _user_files(paths.data):
-                    (paths.data / rel).unlink()
-                for rel in _tree_files(rollback / "files"):
-                    _move(rollback / "files" / rel, paths.data / rel)
-                _prune_empty_dirs(paths.data)
-            undo.append(("user files", undo_files))
+            def remove_replacement(target: Path) -> None:
+                target.unlink(missing_ok=True)
+                for parent in target.parents:
+                    if parent == paths.data:
+                        break
+                    try:
+                        parent.rmdir()
+                    except OSError:
+                        break
+
             for rel in _user_files(paths.data):
-                _move(paths.data / rel, rollback / "files" / rel)
-            staged_files = _tree_files(stage / "files") if (stage / "files").is_dir() else []
+                original = paths.data / rel
+                saved = rollback / "files" / rel
+                _move(original, saved)
+                undo.append((str(rel), lambda saved=saved, original=original: _move(saved, original)))
+
+            staged_files = [rel for rel in _tree_files(stage / "files") if rel != _CAPTURE_GRANT]
             for rel in staged_files:
-                _move(stage / "files" / rel, paths.data / rel)
+                target = paths.data / rel
+                _move(stage / "files" / rel, target)
+                undo.append((str(rel), lambda target=target: remove_replacement(target)))
 
             # --- database ---------------------------------------------------------------------
             if manifest.has_database:
@@ -2212,7 +2224,7 @@ def import_backup(archive: str | os.PathLike, *, paths: Paths | None = None,
                 target.parent.mkdir(parents=True, exist_ok=True)
                 atomic_write(target, (stage / entry["path"]).read_bytes(), mode=0o600)
 
-            _verify_applied(manifest, paths, db)
+            _verify_applied(manifest, paths, db, len(staged_files))
         except Exception as exc:
             failed = []
             for label, action in reversed(undo):
