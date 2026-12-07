@@ -1,0 +1,16 @@
+__pycache__/
+*.py[cod]
+.venv/
+*.sqlite3
+*.sqlite3-wal
+*.sqlite3-shm
+
+.env
+dev/screenshots/
+.pytest_cache/
+
+/dist/
+.env.*
+!.env.example
+*.kdbx
+*.pem

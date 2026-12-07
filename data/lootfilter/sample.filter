@@ -1,0 +1,172 @@
+#===============================================================================================================
+# PoE2 MultiTool for Linux - sample loot filter (original work, CC0 / public domain)
+# Written for the Loot Filter editor's tests and first-run preview. It follows the common community
+# convention of tagging block headers with $type->category and $tier->variant so editors can group them.
+# Copy it into your filter folder with "Save as" before using it in game.
+#===============================================================================================================
+
+#===============================================================================================================
+# [[0100]] Global overrides
+#===============================================================================================================
+
+# Six-link style highlight for items with many rune sockets
+Show # $type->sockets $tier->exceptional
+    Sockets >= 3
+    Rarity Normal Magic Rare
+    SetFontSize 42
+    SetTextColor 255 255 255 255
+    SetBorderColor 60 230 230 255
+    SetBackgroundColor 20 70 80 240
+    PlayAlertSound 9 250
+    MinimapIcon 1 Cyan Hexagon
+    PlayEffect Cyan
+
+Show # $type->quest $tier->all
+    Class == "Quest Items"
+    SetFontSize 40
+    SetBorderColor 74 230 58 255
+    MinimapIcon 1 Green Moon
+
+#===============================================================================================================
+# [[0200]] Currency
+#===============================================================================================================
+
+Show # $type->currency $tier->t1
+    BaseType == "Mirror of Kalandra" "Divine Orb" "Perfect Exalted Orb" "Perfect Chaos Orb" "Hinekora's Lock"
+    SetFontSize 45
+    SetTextColor 255 0 0 255
+    SetBorderColor 255 0 0 255
+    SetBackgroundColor 255 255 255 255
+    PlayAlertSound 6 300
+    MinimapIcon 0 Red Star
+    PlayEffect Red
+
+Show # $type->currency $tier->t2
+    BaseType == "Orb of Annulment" "Fracturing Orb" "Greater Exalted Orb" "Greater Chaos Orb" "Perfect Regal Orb"
+    SetFontSize 45
+    SetTextColor 255 255 255 255
+    SetBorderColor 255 255 255 255
+    SetBackgroundColor 240 90 35 255
+    PlayAlertSound 1 300
+    MinimapIcon 0 Orange Diamond
+    PlayEffect Orange
+
+Show # $type->currency $tier->t3
+    BaseType == "Exalted Orb" "Chaos Orb" "Vaal Orb" "Greater Regal Orb" "Perfect Jeweller's Orb" "Artificer's Orb"
+    SetFontSize 42
+    SetTextColor 0 0 0 255
+    SetBorderColor 0 0 0 255
+    SetBackgroundColor 249 150 25 230
+    PlayAlertSound 2 250
+    MinimapIcon 1 Yellow Circle
+    PlayEffect Yellow Temp
+
+Show # $type->currency $tier->t4
+    BaseType == "Regal Orb" "Orb of Alchemy" "Gemcutter's Prism" "Glassblower's Bauble" "Greater Jeweller's Orb"
+    SetFontSize 38
+    SetTextColor 255 207 132 255
+    SetBorderColor 190 178 135 180
+    SetBackgroundColor 40 30 20 230
+    MinimapIcon 2 White Circle
+
+Show # $type->currency $tier->t5
+    BaseType "Shard" "Orb of Augmentation" "Orb of Transmutation" "Orb of Chance" "Lesser Jeweller's Orb"
+    SetFontSize 34
+    SetTextColor 170 158 130 255 # muted parchment
+    SetBackgroundColor 0 0 0 200
+
+Show # $type->currency $tier->scrolls
+    BaseType == "Scroll of Wisdom" "Armourer's Scrap" "Blacksmith's Whetstone" "Arcanist's Etcher"
+    AreaLevel < 65
+    SetFontSize 30
+    SetTextColor 170 158 130 220
+
+Hide # $type->currency $tier->scrolls_late
+    BaseType == "Scroll of Wisdom" "Armourer's Scrap" "Blacksmith's Whetstone"
+    SetFontSize 18
+
+#===============================================================================================================
+# [[0300]] Uniques
+#===============================================================================================================
+
+Show # $type->uniques $tier->all
+    Rarity Unique
+    SetFontSize 40
+    SetTextColor 175 96 37 255
+    SetBorderColor 175 96 37 255
+    SetBackgroundColor 53 13 13 255
+    PlayAlertSound 3 250
+    MinimapIcon 1 Brown Star
+    PlayEffect Brown
+
+#===============================================================================================================
+# [[0400]] Waystones and tablets
+#===============================================================================================================
+
+Show # $type->waystones $tier->high
+    Class == "Waystones"
+    WaystoneTier >= 13
+    SetFontSize 42
+    SetTextColor 255 255 255 255
+    SetBorderColor 255 255 255 255
+    SetBackgroundColor 120 20 20 240
+    PlayAlertSound 4 250
+    MinimapIcon 1 White Square
+
+Show # $type->waystones $tier->any
+    Class == "Waystones"
+    SetFontSize 38
+    SetTextColor 255 255 255 255
+    SetBorderColor 200 200 200 220
+    SetBackgroundColor 40 40 40 240
+    MinimapIcon 2 White Square
+
+#===============================================================================================================
+# [[0500]] Jewellery and rares
+#===============================================================================================================
+
+Show # $type->jewellery $tier->rare
+    Rarity Rare
+    Class == "Rings" "Amulets" "Belts"
+    ItemLevel >= 75
+    SetFontSize 40
+    SetTextColor 255 255 119 255
+    SetBorderColor 255 255 119 255
+    MinimapIcon 2 Yellow Circle
+
+Show # $type->gear $tier->rare
+    Rarity Rare
+    SetFontSize 34
+    SetTextColor 255 255 119 255
+
+Show # $type->gear $tier->quality
+    Quality >= 20
+    Rarity Normal Magic
+    SetFontSize 36
+    SetBorderColor 200 200 200 255
+
+#===============================================================================================================
+# [[0600]] Levelling
+#===============================================================================================================
+
+Show # $type->gear $tier->magic
+    Rarity Magic
+    AreaLevel < 30
+    SetFontSize 32
+
+Show # $type->gear $tier->normal
+    Rarity Normal
+    AreaLevel < 15
+    SetFontSize 30
+
+#===============================================================================================================
+# [[9900]] Everything else
+#===============================================================================================================
+
+Hide # $type->rest $tier->magic
+    Rarity Normal Magic
+    SetFontSize 18
+
+Show # $type->rest $tier->other
+    SetFontSize 26
+    SetBackgroundColor 0 0 0 160
