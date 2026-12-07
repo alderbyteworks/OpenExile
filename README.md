@@ -1,8 +1,10 @@
 # OpenExile
 
-![OpenExile citadel overlooking a mountain valley](artwork/citadel.jpg)
-
 OpenExile is an open-source Linux companion for *Path of Exile 2*.
+
+[Install OpenExile](#install-openexile) · [Download the latest preview](https://github.com/alderbyteworks/OpenExile/releases)
+
+![OpenExile citadel overlooking a mountain valley](artwork/citadel.jpg)
 
 **Pre-alpha.** We released this first build just before the *Path of Exile 2* 1.0 launch. Many of the features below are still in active development. Expect gaps in coverage and changes to how the tools work as we refine them.
 
@@ -15,6 +17,89 @@ The native GTK 4 dashboard gives you room to plan between sessions. In game, a c
 ## Support OpenExile
 
 Donation proceeds will be used to improve the app, build new features, and fix bugs. [Donate on Ko-fi](https://ko-fi.com/alderbyteworks).
+
+## Install OpenExile
+
+Pick one installation method.
+
+| What you want | Use |
+| --- | --- |
+| Debian, Ubuntu, Mint, Fedora Workstation, openSUSE Tumbleweed, or Arch, including in-game integration | [Native package](#native-package) |
+| The desktop dashboard on Bazzite, Fedora Atomic, or another x86_64 Linux system with Flatpak | [Flatpak desktop preview](#flatpak-desktop-preview) |
+| A host install without sudo for the app itself | [Source archive](#source-archive) |
+
+### Native package
+
+1. Open [GitHub Releases](https://github.com/alderbyteworks/OpenExile/releases), expand **Assets** on the newest preview, and download the package named in your command below.
+2. Open a terminal in the folder containing the download. For example, run `cd ~/Downloads` if you saved it there.
+3. Run the command for your distribution. Your package manager installs the required dependencies. Keep Arch up to date with `sudo pacman -Syu` so it can resolve dependencies from its repositories.
+
+| Distribution | Install command |
+| --- | --- |
+| Debian, Ubuntu, Linux Mint | `sudo apt install ./openexile-preview-debian.deb` |
+| Fedora Workstation | `sudo dnf install ./openexile-preview-fedora.rpm` |
+| openSUSE Tumbleweed | `sudo zypper install ./openexile-preview-opensuse.rpm` |
+| Arch Linux | `sudo pacman -U ./openexile-preview-arch.pkg.tar.zst` |
+
+Open **OpenExile** from your applications menu or run `poe2-multitool`. For game shortcuts, overlays, or screen scans, see [optional dependencies](#optional-dependencies).
+
+### Flatpak desktop preview
+
+Requires an **x86_64** (Intel or AMD) Linux system, [Flatpak](https://flatpak.org/setup/), and the GNOME 51 runtime. The bundle and runtime supply Python and GTK. The sandboxed preview is intended for the desktop dashboard.
+
+Download **OpenExile-desktop-preview.flatpak** from the latest [release’s Assets](https://github.com/alderbyteworks/OpenExile/releases), then open a terminal in the download folder and run these commands.
+
+```sh
+flatpak remote-add --user --if-not-exists flathub https://flathub.org/repo/flathub.flatpakrepo
+flatpak install --user flathub org.gnome.Platform//51
+flatpak install --user ./OpenExile-desktop-preview.flatpak
+```
+
+If `flatpak info org.gnome.Platform//51` already finds the runtime, you can skip the first two commands. Open **OpenExile** from your applications menu or run `flatpak run local.poe2.Multitool`.
+
+### Source archive
+
+1. Download **OpenExile-preview.tar.gz** from the latest [release’s Assets](https://github.com/alderbyteworks/OpenExile/releases). Open a terminal in the download folder and extract it.
+
+   ```sh
+   tar -xzf OpenExile-preview.tar.gz
+   cd OpenExile
+   ```
+
+2. Run `bash packaging/check-deps.sh`. If it reports missing **required** packages, use the command below for your distribution, then run the check again. The app needs system Python **3.10 or newer** with SQLite, PyGObject, GTK 4, pycairo, the GI Cairo bridge, NumPy, and Pillow. If you use a Python virtual environment, deactivate it before running the check or installer so they pick up the system packages.
+
+   | Distribution | Required dependencies |
+   | --- | --- |
+   | Debian, Ubuntu, Linux Mint | `sudo apt install python3 python3-gi gir1.2-gtk-4.0 python3-cairo python3-gi-cairo python3-numpy python3-pil` |
+   | Fedora Workstation | `sudo dnf install python3 python3-gobject gtk4 python3-cairo python3-numpy python3-pillow` |
+   | openSUSE Tumbleweed | `sudo zypper install python3 python3-gobject python3-gobject-cairo typelib-1_0-Gtk-4_0 python3-cairo python3-numpy python3-Pillow` |
+   | Arch Linux | `sudo pacman -S --needed python python-gobject gtk4 python-cairo python-numpy python-pillow` |
+
+3. Run `bash packaging/install.sh` and open **OpenExile** from your applications menu. The launcher uses the extracted folder, so keep it in place. To install a separate copy under `~/.local/opt/poe2-multitool`, use `bash packaging/install.sh --copy`. To launch from a terminal, run `~/.local/bin/poe2-multitool`.
+
+To remove the menu entry, launcher, and service while keeping your settings and data, run `bash packaging/install.sh --uninstall` from the extracted folder. If you used `--copy`, the installer prints the location of the app copy so you can remove it too.
+
+### Optional dependencies
+
+Install only the extras for the features you use. Package names below are for Debian, Ubuntu, and Mint. On other distributions, look for the named tool or library in your package manager. Run `bash packaging/check-deps.sh` from the extracted source archive to see which extras are detected.
+
+| Feature | Extra tools |
+| --- | --- |
+| Game-session companion and desktop shortcut actions | GLib command-line tools for `gapplication` (`libglib2.0-bin`), and a systemd user session for the companion service |
+| In-game selection wheel on compatible Wayland desktops | GTK 3 and GtkLayerShell (`gir1.2-gtk-3.0 gir1.2-gtklayershell-0.1`) |
+| X11 or Gamescope shortcuts and game-window focus | Python Xlib and xdotool (`python3-xlib xdotool`). Native packages already require Python Xlib. |
+| Game clipboard bridge | `wl-clipboard` for Wayland, or `xclip` or `xsel` for X11 |
+| Screen scans | Tesseract and English OCR data (`tesseract-ocr tesseract-ocr-eng`), plus OpenCV (`python3-opencv`) for template matching |
+| X11 screen capture for scans | Python Xlib (`python3-xlib`). ImageMagick (`imagemagick`) supplies the fallback capture tool. |
+| Wayland screen capture for scans | `xdg-desktop-portal` and your desktop’s portal backend, such as `xdg-desktop-portal-kde` or `xdg-desktop-portal-gnome`. PipeWire stream capture also uses GStreamer tools and plugins (`gstreamer1.0-tools gstreamer1.0-pipewire gstreamer1.0-plugins-base gstreamer1.0-plugins-good`). |
+| Path of Building engine download and calculations | Git and LuaJIT (`git luajit`) |
+| Desktop keyring for saved tokens | A running Secret Service backend, such as GNOME Keyring or KWallet with Secret Service enabled. The optional `secret-tool` utility is provided by `libsecret-tools`. |
+
+If you already run PoE2 in **nested Gamescope** and want automatic game attachment, enable the companion after installing a native package or using the source installer.
+
+```sh
+systemctl --user enable --now poe2-multitool.service
+```
 
 ## Inside OpenExile
 
@@ -56,46 +141,9 @@ The project’s artwork notes describe how the banners, class portraits, and too
 
 **Preview availability.** The public release omits several game datasets and the inventory-title image used for detection. This limits offline pricing, data-driven builders, tree views, and automatic inventory hints. Screen scans require OCR support. In-game shortcuts and overlays depend on your desktop and game session.
 
-## Linux release previews
-
-Choose the package matching your system. The native packages install OpenExile in your applications menu and declare its Python and GTK dependencies.
-
-| System | Install from the download directory |
-|---|---|
-| Debian, Ubuntu, Mint | `sudo apt install ./openexile-preview-debian.deb` |
-| Fedora Workstation | `sudo dnf install ./openexile-preview-fedora.rpm` |
-| openSUSE Tumbleweed | `sudo zypper install ./openexile-preview-opensuse.rpm` |
-| Arch | `sudo pacman -U ./openexile-preview-arch.pkg.tar.zst` |
-| Flatpak desktop preview (x86_64) | Install `org.gnome.Platform//51` from Flathub, then run `flatpak install --user ./OpenExile-desktop-preview.flatpak` |
-
-Use a native package for in-game integration. The Flatpak preview runs the dashboard with sandboxed storage. The source archive also supports the per-user installer below. Public previews omit reference captures and datasets with unresolved redistribution rights. Offline prices, game-data builders, tree tools and automatic inventory-title detection consequently have limited functionality. See THIRD_PARTY.md for asset licensing.
-
-Maintainers can build the source archive, native packages and checksums with `python3 packaging/build-linux.py dist/linux` (nFPM on PATH). Build the separate Flatpak with `packaging/build-flatpak.sh dist/linux/OpenExile-desktop-preview.flatpak` (GNOME 51 runtime and Python with pip).
-
-## Install (user-local, no root)
-
-```sh
-packaging/check-deps.sh                 # what is present / missing, with apt package names
-packaging/install.sh                    # menu entry, icon, ~/.local/bin/poe2-multitool, systemd user unit
-packaging/install.sh --enable-service   # ... and start the game-session companion now
-packaging/install.sh --copy             # copy the app to ~/.local/opt/poe2-multitool instead of using this checkout
-packaging/install.sh --uninstall        # remove those files again (settings and data are kept)
-```
-
-Required: Python 3.10+, PyGObject with GTK 4, pycairo, the GI cairo bridge, NumPy and Pillow
-(`python3-gi gir1.2-gtk-4.0 python3-cairo python3-gi-cairo python3-numpy python3-pil`). Optional, each enabling more features:
-GTK 3 + GtkLayerShell (wheel above the game on Wayland), python-xlib and xdotool (global shortcuts and focus
-return on X11/Gamescope), wl-clipboard or xclip, Tesseract and OpenCV (screen scans), git + luajit
-(Path of Building engine), libsecret-tools (keyring). `check-deps.sh` lists them all.
-
-Run it with `poe2-multitool`, from the menu, or `./multitool.py` in the checkout. It is a single instance
-(D-Bus id `local.poe2.Multitool`); starting it again raises the existing window.
-
-When the companion detects a nested Gamescope session on Wayland, a small ember medallion appears at the
-top-right of the desktop output. Click it to open the selection wheel. The badge uses a pointer-only
-surface and closes when the game detaches.
-
 ## In-game input and trade
+
+In a nested Gamescope session on Wayland, the game-session companion can show a small ember medallion at the top-right of the desktop output. Click it to open the selection wheel. The badge closes when the game detaches.
 
 Copy an item in PoE2, then use Read clipboard, Ctrl+E, or paste its text into a tool. The stash base-name helper and regex presets copy text for you to paste. Screenshots require a scan action for each frame. Legacy automatic clipboard registration and wheel-click bindings are retired.
 
@@ -193,6 +241,10 @@ grabs its global shortcuts on that display. When the game exits it detaches. A g
 the desktop needs no companion: the app's own shortcut backend (X11 grab, the GlobalShortcuts portal, or a
 desktop shortcut running `gapplication action local.poe2.Multitool command '"price.check"'`) covers it.
 Escape in the game-connected dashboard hides it and keeps the current workspace.
+
+## Build the Linux preview packages
+
+With nFPM on your PATH, run `python3 packaging/build-linux.py dist/linux` to build the source archive, native packages, and checksums. To build the x86_64 Flatpak separately, install the GNOME 51 runtime and Python with pip, then run `packaging/build-flatpak.sh dist/linux/OpenExile-desktop-preview.flatpak`.
 
 ## Develop on Windows (WSL)
 
