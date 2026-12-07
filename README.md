@@ -12,6 +12,10 @@ Our vision is to keep the things you learn about your character, your loot, and 
 
 The native GTK 4 dashboard gives you room to plan between sessions. In game, a configurable selection wheel, keyboard shortcuts, and compact overlays put the tools you choose within reach. OpenExile is an independent fan project unaffiliated with Grinding Gear Games.
 
+## Support OpenExile
+
+Donation proceeds will be used to improve the app, build new features, and fix bugs. [Donate on Ko-fi](https://ko-fi.com/alderbyteworks).
+
 ## Inside OpenExile
 
 ![OpenExile dashboard with the tool library and favourites sidebar](docs/images/dashboard.png)
